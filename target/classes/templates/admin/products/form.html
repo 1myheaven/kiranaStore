@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title th:text="${productDTO.id != null} ? 'Edit Product – Admin' : 'Add Product – Admin'">Product Form</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <link rel="stylesheet" th:href="@{/css/admin.css}"/>
+</head>
+<body>
+<div class="d-flex" id="wrapper">
+  <div id="sidebar" class="bg-dark text-white" style="width:260px;min-height:100vh;flex-shrink:0">
+    <div class="p-4 border-bottom border-secondary"><a th:href="@{/admin/dashboard}" class="text-decoration-none text-white"><h5 class="fw-bold mb-0"><i class="fas fa-store me-2 text-warning"></i>CompanyWebsite</h5><small class="text-muted">Admin Panel</small></a></div>
+    <nav class="p-3">
+      <a th:href="@{/admin/dashboard}" class="sidebar-link"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+      <div class="text-uppercase text-muted small fw-bold mb-2 mt-4 px-2">Catalogue</div>
+      <a th:href="@{/admin/products}" class="sidebar-link active"><i class="fas fa-box-open"></i> Products</a>
+      <a th:href="@{/admin/categories}" class="sidebar-link"><i class="fas fa-tags"></i> Categories</a>
+      <a th:href="@{/admin/offers}" class="sidebar-link"><i class="fas fa-percent"></i> Offers</a>
+      <div class="text-uppercase text-muted small fw-bold mb-2 mt-4 px-2">Operations</div>
+      <a th:href="@{/admin/orders}" class="sidebar-link"><i class="fas fa-shopping-cart"></i> Orders</a>
+      <a th:href="@{/admin/gallery}" class="sidebar-link"><i class="fas fa-images"></i> Gallery</a>
+      <div class="mt-4 border-top border-secondary pt-3">
+        <a th:href="@{/}" class="sidebar-link"><i class="fas fa-globe"></i> View Website</a>
+        <form th:action="@{/admin/logout}" method="post"><button type="submit" class="sidebar-link btn btn-link p-0 text-start w-100 border-0 bg-transparent" style="color:rgba(255,255,255,.5)"><i class="fas fa-sign-out-alt"></i> Logout</button></form>
+      </div>
+    </nav>
+  </div>
+  <div class="flex-grow-1 bg-light">
+    <div class="bg-white shadow-sm px-4 py-3 d-flex justify-content-between align-items-center sticky-top">
+      <h6 class="mb-0 fw-bold" th:text="${productDTO.id != null} ? '✏️ Edit Product' : '➕ Add New Product'">Product Form</h6>
+      <a th:href="@{/admin/products}" class="btn btn-outline-secondary rounded-pill btn-sm"><i class="fas fa-arrow-left me-1"></i>Back</a>
+    </div>
+    <div class="p-4">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="card border-0 shadow-sm">
+            <div class="card-body p-4 p-md-5">
+
+              <!-- Edit form action changes based on whether id exists -->
+              <form th:action="${productDTO.id != null} ? @{'/admin/products/update/' + ${productDTO.id}} : @{/admin/products/save}"
+                    method="post" th:object="${productDTO}" enctype="multipart/form-data" novalidate>
+
+                <div class="row g-3">
+                  <div class="col-md-8">
+                    <label class="form-label fw-semibold">Product Name <span class="text-danger">*</span></label>
+                    <input type="text" th:field="*{name}" class="form-control" th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'" placeholder="Enter product name"/>
+                    <div class="invalid-feedback" th:errors="*{name}"></div>
+                  </div>
+
+                  <div class="col-md-4">
+                    <label class="form-label fw-semibold">Price (₹) <span class="text-danger">*</span></label>
+                    <div class="input-group">
+                      <span class="input-group-text">₹</span>
+                      <input type="number" step="0.01" min="0" th:field="*{price}" class="form-control" th:classappend="${#fields.hasErrors('price')} ? 'is-invalid'" placeholder="0.00"/>
+                      <div class="invalid-feedback" th:errors="*{price}"></div>
+                    </div>
+                  </div>
+
+                  <div class="col-12">
+                    <label class="form-label fw-semibold">Category <span class="text-danger">*</span></label>
+                    <select th:field="*{categoryId}" class="form-select" th:classappend="${#fields.hasErrors('categoryId')} ? 'is-invalid'">
+                      <option value="">-- Select Category --</option>
+                      <option th:each="cat : ${categories}" th:value="${cat.id}" th:text="${cat.name}">Category</option>
+                    </select>
+                    <div class="invalid-feedback" th:errors="*{categoryId}"></div>
+                  </div>
+
+                  <div class="col-12">
+                    <label class="form-label fw-semibold">Description</label>
+                    <textarea th:field="*{description}" class="form-control" rows="4" placeholder="Describe this product..."></textarea>
+                  </div>
+
+                  <div class="col-12">
+                    <label class="form-label fw-semibold">Product Image</label>
+                    <!-- Show existing image -->
+                    <div th:if="${productDTO.existingImagePath != null}" class="mb-2">
+                      <img th:src="@{${productDTO.existingImagePath}}" width="120" height="100" style="object-fit:cover;border-radius:8px;border:2px solid #dee2e6" alt="current"/>
+                      <p class="text-muted small mt-1">Current image. Upload new to replace.</p>
+                      <input type="hidden" th:field="*{existingImagePath}"/>
+                    </div>
+                    <input type="file" name="imageFile" class="form-control" accept="image/*" id="imageFile"/>
+                    <div class="form-text">Accepted: JPG, PNG, WEBP. Max size: 10MB.</div>
+                    <!-- Preview -->
+                    <div id="imagePreviewBox" class="mt-2 d-none">
+                      <img id="imagePreview" src="#" width="120" height="100" style="object-fit:cover;border-radius:8px" alt="preview"/>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" type="checkbox" th:field="*{featured}" id="featured"/>
+                      <label class="form-check-label fw-semibold" for="featured"><i class="fas fa-star text-warning me-1"></i>Mark as Featured</label>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" type="checkbox" th:field="*{active}" id="active"/>
+                      <label class="form-check-label fw-semibold" for="active"><i class="fas fa-eye text-success me-1"></i>Active (visible on site)</label>
+                    </div>
+                  </div>
+
+                  <div class="col-12 d-flex gap-3 mt-2">
+                    <button type="submit" class="btn btn-primary rounded-pill px-4">
+                      <i class="fas fa-save me-1"></i>
+                      <span th:text="${productDTO.id != null} ? 'Update Product' : 'Save Product'">Save</span>
+                    </button>
+                    <a th:href="@{/admin/products}" class="btn btn-outline-secondary rounded-pill px-4">Cancel</a>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Image preview before upload
+  document.getElementById('imageFile').addEventListener('change', function (e) {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        document.getElementById('imagePreview').src = ev.target.result;
+        document.getElementById('imagePreviewBox').classList.remove('d-none');
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+</script>
+</body>
+</html>

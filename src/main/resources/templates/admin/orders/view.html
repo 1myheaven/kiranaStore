@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Order Detail – Admin</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <link rel="stylesheet" th:href="@{/css/admin.css}"/>
+</head>
+<body>
+<div class="d-flex" id="wrapper">
+  <div id="sidebar" class="bg-dark text-white" style="width:260px;min-height:100vh;flex-shrink:0">
+    <div class="p-4 border-bottom border-secondary"><a th:href="@{/admin/dashboard}" class="text-decoration-none text-white"><h5 class="fw-bold mb-0"><i class="fas fa-store me-2 text-warning"></i>CompanyWebsite</h5><small class="text-muted">Admin Panel</small></a></div>
+    <nav class="p-3">
+      <a th:href="@{/admin/dashboard}" class="sidebar-link"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+      <div class="text-uppercase text-muted small fw-bold mb-2 mt-4 px-2">Catalogue</div>
+      <a th:href="@{/admin/products}" class="sidebar-link"><i class="fas fa-box-open"></i> Products</a>
+      <a th:href="@{/admin/categories}" class="sidebar-link"><i class="fas fa-tags"></i> Categories</a>
+      <a th:href="@{/admin/offers}" class="sidebar-link"><i class="fas fa-percent"></i> Offers</a>
+      <div class="text-uppercase text-muted small fw-bold mb-2 mt-4 px-2">Operations</div>
+      <a th:href="@{/admin/orders}" class="sidebar-link active"><i class="fas fa-shopping-cart"></i> Orders</a>
+      <a th:href="@{/admin/gallery}" class="sidebar-link"><i class="fas fa-images"></i> Gallery</a>
+      <div class="mt-4 border-top border-secondary pt-3">
+        <a th:href="@{/}" class="sidebar-link"><i class="fas fa-globe"></i> View Website</a>
+        <form th:action="@{/admin/logout}" method="post"><button type="submit" class="sidebar-link btn btn-link p-0 text-start w-100 border-0 bg-transparent" style="color:rgba(255,255,255,.5)"><i class="fas fa-sign-out-alt"></i> Logout</button></form>
+      </div>
+    </nav>
+  </div>
+  <div class="flex-grow-1 bg-light">
+    <div class="bg-white shadow-sm px-4 py-3 d-flex justify-content-between align-items-center sticky-top">
+      <h6 class="mb-0 fw-bold"><i class="fas fa-receipt me-2 text-warning"></i>Order <span th:text="'#' + ${order.id}"></span></h6>
+      <a th:href="@{/admin/orders}" class="btn btn-outline-secondary rounded-pill btn-sm"><i class="fas fa-arrow-left me-1"></i>Back to Orders</a>
+    </div>
+    <div class="p-4">
+      <div class="alert alert-success alert-dismissible fade show" th:if="${successMessage}"><i class="fas fa-check-circle me-2"></i><span th:text="${successMessage}"></span><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+
+      <div class="row g-4">
+        <!-- Order Details -->
+        <div class="col-lg-7">
+          <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-white border-0 py-3"><h6 class="fw-bold mb-0"><i class="fas fa-user me-2 text-primary"></i>Customer Information</h6></div>
+            <div class="card-body">
+              <div class="row g-3">
+                <div class="col-sm-6">
+                  <p class="text-muted small mb-1">Customer Name</p>
+                  <p class="fw-bold mb-0" th:text="${order.customerName}"></p>
+                </div>
+                <div class="col-sm-6">
+                  <p class="text-muted small mb-1">Phone Number</p>
+                  <p class="fw-bold mb-0">
+                    <a th:href="'https://wa.me/91' + ${order.phoneNumber}" target="_blank" class="text-success text-decoration-none">
+                      <i class="fab fa-whatsapp me-1"></i><span th:text="${order.phoneNumber}"></span>
+                    </a>
+                  </p>
+                </div>
+                <div class="col-12">
+                  <p class="text-muted small mb-1">Delivery Address</p>
+                  <p class="fw-semibold mb-0" th:text="${order.address}"></p>
+                </div>
+                <div class="col-sm-6">
+                  <p class="text-muted small mb-1">Item Ordered</p>
+                  <p class="fw-bold mb-0" th:text="${order.itemName}"></p>
+                </div>
+                <div class="col-sm-6">
+                  <p class="text-muted small mb-1">Order Date</p>
+                  <p class="fw-semibold mb-0" th:text="${#temporals.format(order.orderDate,'dd MMM yyyy, hh:mm a')}"></p>
+                </div>
+                <div class="col-sm-6" th:if="${order.completedDate != null}">
+                  <p class="text-muted small mb-1">Completed At</p>
+                  <p class="fw-semibold text-success mb-0" th:text="${#temporals.format(order.completedDate,'dd MMM yyyy, hh:mm a')}"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item Image -->
+          <div class="card border-0 shadow-sm" th:if="${order.itemImagePath != null}">
+            <div class="card-header bg-white border-0 py-3"><h6 class="fw-bold mb-0"><i class="fas fa-image me-2 text-success"></i>Item Image</h6></div>
+            <div class="card-body text-center">
+              <img th:src="@{${order.itemImagePath}}" class="img-fluid rounded-3 shadow-sm" style="max-height:300px" alt="item image"/>
+            </div>
+          </div>
+        </div>
+
+        <!-- Status Update -->
+        <div class="col-lg-5">
+          <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white border-0 py-3"><h6 class="fw-bold mb-0"><i class="fas fa-tasks me-2 text-warning"></i>Order Status</h6></div>
+            <div class="card-body">
+              <div class="text-center mb-4">
+                <span class="badge rounded-pill fs-6 px-4 py-2"
+                      th:classappend="${order.status.name() == 'PENDING'} ? 'bg-warning text-dark' : (${order.status.name() == 'COMPLETED'} ? 'bg-success' : (${order.status.name() == 'PROCESSING'} ? 'bg-info text-dark' : 'bg-danger'))"
+                      th:text="${order.status}"></span>
+              </div>
+              <form th:action="@{'/admin/orders/' + ${order.id} + '/status'}" method="post">
+                <div class="mb-3">
+                  <label class="form-label fw-semibold">Update Status</label>
+                  <select name="status" class="form-select">
+                    <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}" th:selected="${s == order.status}">Status</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 rounded-pill"><i class="fas fa-sync me-1"></i>Update Status</button>
+              </form>
+
+              <hr/>
+              <a th:href="'https://wa.me/91' + ${order.phoneNumber}" target="_blank" class="btn btn-success w-100 rounded-pill">
+                <i class="fab fa-whatsapp me-2"></i>Contact on WhatsApp
+              </a>
+              <div class="mt-2">
+                <a th:href="@{'/admin/orders/delete/' + ${order.id}}" class="btn btn-outline-danger w-100 rounded-pill mt-2"
+                   onclick="return confirm('Permanently delete this order?')">
+                  <i class="fas fa-trash me-1"></i>Delete Order
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

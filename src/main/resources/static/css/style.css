@@ -1,0 +1,95 @@
+/* ============================================
+   CompanyWebsite – Public Stylesheet
+   ============================================ */
+
+/* --- Base --- */
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+}
+
+/* --- Navbar --- */
+.navbar-brand { letter-spacing: -0.5px; }
+.nav-link { border-radius: 8px; padding: 6px 12px !important; transition: background .2s; }
+.nav-link:hover, .nav-link.active { background: rgba(255,255,255,.12); }
+
+/* --- Hero Section --- */
+.hero-section {
+    background-attachment: fixed;
+    position: relative;
+}
+.hero-section::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 60px;
+    background: linear-gradient(to bottom, transparent, #f8f9fa);
+}
+
+/* --- Cards --- */
+.hover-lift {
+    transition: transform .25s ease, box-shadow .25s ease;
+    cursor: pointer;
+}
+.hover-lift:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0,0,0,.12) !important;
+}
+
+.product-card {
+    border-radius: 14px !important;
+    overflow: hidden;
+    transition: transform .25s, box-shadow .25s;
+}
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0,0,0,.1) !important;
+}
+
+.offer-card {
+    border-radius: 14px !important;
+    overflow: hidden;
+    transition: transform .25s, box-shadow .25s;
+}
+.offer-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0,0,0,.1) !important;
+}
+
+/* --- Icon circles for nav cards --- */
+.icon-circle {
+    width: 70px; height: 70px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+}
+
+/* --- Gallery --- */
+.gallery-item {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0,0,0,.08);
+    transition: box-shadow .3s;
+}
+.gallery-item:hover { box-shadow: 0 8px 25px rgba(0,0,0,.15); }
+
+/* --- Buttons --- */
+.btn { border-radius: 8px; }
+.btn-lg { padding: .65rem 1.75rem; }
+
+/* --- Footer links --- */
+footer a:hover { color: #fff !important; }
+
+/* --- Form focus --- */
+.form-control:focus, .form-select:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 3px rgba(13,110,253,.15);
+}
+
+/* --- Breadcrumb --- */
+.breadcrumb-item + .breadcrumb-item::before { color: #adb5bd; }
+
+/* --- Responsive tweaks --- */
+@media (max-width: 576px) {
+    .hero-section h1 { font-size: 2rem; }
+    .display-3 { font-size: 2.2rem; }
+}

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title th:text="${product.name} + ' – CompanyWebsite'">Product Detail</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow">
+    <div class="container">
+        <a class="navbar-brand fw-bold" th:href="@{/}"><i class="fas fa-store me-2 text-warning"></i>CompanyWebsite</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="nav">
+            <ul class="navbar-nav ms-auto gap-1">
+                <li class="nav-item"><a class="nav-link" th:href="@{/}">Home</a></li>
+                <li class="nav-item"><a class="nav-link active" th:href="@{/products}">Products</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/offers}">Offers</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/delivery}">Home Delivery</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/about}">About</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container py-5">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a th:href="@{/}">Home</a></li>
+            <li class="breadcrumb-item"><a th:href="@{/products}">Products</a></li>
+            <li class="breadcrumb-item active" th:text="${product.name}">Product</li>
+        </ol>
+    </nav>
+
+    <div class="row g-5">
+        <div class="col-md-5">
+            <div class="position-relative rounded-3 overflow-hidden shadow" style="height:400px">
+                <img th:if="${product.imagePath != null}" th:src="@{${product.imagePath}}" class="w-100 h-100" style="object-fit:cover" alt="product"/>
+                <div th:unless="${product.imagePath != null}" class="w-100 h-100 bg-light d-flex align-items-center justify-content-center">
+                    <i class="fas fa-image fa-5x text-secondary"></i>
+                </div>
+                <span th:if="${product.offer != null and product.offer.currentlyValid}" class="badge bg-danger fs-6 position-absolute top-0 end-0 m-3" th:text="${product.offer.discountPercentage} + '% OFF'"></span>
+            </div>
+        </div>
+        <div class="col-md-7">
+            <span class="badge bg-primary mb-2" th:text="${product.category?.name}">Category</span>
+            <h1 class="fw-bold mb-3" th:text="${product.name}">Product Name</h1>
+            <p class="text-muted lh-lg" th:text="${product.description}">Description</p>
+
+            <div class="card border-0 bg-light p-4 my-4 rounded-3">
+                <div th:if="${product.offer != null and product.offer.currentlyValid}">
+                    <p class="text-muted mb-1">Original Price: <span class="text-decoration-line-through" th:text="'₹' + ${product.price}"></span></p>
+                    <h2 class="text-success fw-bold mb-0" th:text="'₹' + ${#numbers.formatDecimal(product.price.doubleValue() * (1 - product.offer.discountPercentage / 100.0), 1, 'COMMA', 2, 'POINT')}">Price</h2>
+                    <small class="text-danger"><i class="fas fa-fire me-1"></i>Offer valid till <span th:text="${#temporals.format(product.offer.validUntil,'dd MMM yyyy')}"></span></small>
+                </div>
+                <div th:unless="${product.offer != null and product.offer.currentlyValid}">
+                    <h2 class="text-primary fw-bold mb-0" th:text="'₹' + ${product.price}">Price</h2>
+                </div>
+            </div>
+
+            <div class="d-flex gap-3">
+                <a th:href="@{/delivery}" class="btn btn-warning btn-lg rounded-pill px-4 fw-bold"><i class="fas fa-truck me-2"></i>Order for Delivery</a>
+                <a th:href="@{/products}" class="btn btn-outline-secondary btn-lg rounded-pill"><i class="fas fa-arrow-left me-1"></i>Back</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="bg-dark text-white py-4 mt-5">
+    <div class="container text-center"><p class="mb-0 text-muted small">&copy; 2024 CompanyWebsite.</p></div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

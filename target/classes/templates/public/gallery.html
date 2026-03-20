@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Gallery – CompanyWebsite</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+    <style>
+        .gallery-img { cursor: pointer; transition: transform .3s, opacity .3s; }
+        .gallery-img:hover { transform: scale(1.03); opacity: .9; }
+        .gallery-item { overflow: hidden; border-radius: .5rem; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow">
+    <div class="container">
+        <a class="navbar-brand fw-bold" th:href="@{/}"><i class="fas fa-store me-2 text-warning"></i>CompanyWebsite</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="nav">
+            <ul class="navbar-nav ms-auto gap-1">
+                <li class="nav-item"><a class="nav-link" th:href="@{/}">Home</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/products}">Products</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/offers}">Offers</a></li>
+                <li class="nav-item"><a class="nav-link active" th:href="@{/gallery}">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/delivery}">Home Delivery</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/about}">About</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="bg-success text-white py-4"><div class="container"><h2 class="fw-bold mb-0"><i class="fas fa-images me-2"></i>Our Gallery</h2></div></div>
+
+<div class="container py-5">
+    <div class="row g-3" th:if="${not #lists.isEmpty(images)}">
+        <div class="col-lg-3 col-md-4 col-sm-6" th:each="img : ${images}">
+            <div class="gallery-item shadow-sm" style="height:220px">
+                <img th:src="@{${img.imagePath}}" class="gallery-img w-100 h-100" style="object-fit:cover"
+                     th:alt="${img.title}" data-bs-toggle="modal" data-bs-target="#imgModal"
+                     th:data-src="@{${img.imagePath}}" th:data-title="${img.title}" th:data-desc="${img.description}"/>
+            </div>
+            <p class="text-center fw-semibold mt-2 small" th:text="${img.title}"></p>
+        </div>
+    </div>
+    <div th:if="${#lists.isEmpty(images)}" class="text-center py-5">
+        <i class="fas fa-images fa-4x text-muted mb-3"></i>
+        <h4 class="text-muted">No images yet</h4>
+    </div>
+</div>
+
+<!-- Lightbox Modal -->
+<div class="modal fade" id="imgModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content border-0">
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold" id="modalTitle"></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-0">
+                <img id="modalImg" src="" class="w-100" style="max-height:70vh;object-fit:contain" alt="gallery"/>
+                <p id="modalDesc" class="p-3 text-muted small"></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="bg-dark text-white py-4 mt-5">
+    <div class="container text-center"><p class="mb-0 text-muted small">&copy; 2024 CompanyWebsite.</p></div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    document.querySelectorAll('.gallery-img').forEach(img => {
+        img.addEventListener('click', function () {
+            document.getElementById('modalImg').src = this.dataset.src;
+            document.getElementById('modalTitle').textContent = this.dataset.title || '';
+            document.getElementById('modalDesc').textContent = this.dataset.desc || '';
+        });
+    });
+</script>
+</body>
+</html>

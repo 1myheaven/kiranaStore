@@ -1,0 +1,68 @@
+/* ============================================
+   CompanyWebsite – Admin Panel Stylesheet
+   ============================================ */
+
+body { font-family: 'Segoe UI', system-ui, sans-serif; }
+
+/* --- Sidebar Links --- */
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    color: rgba(255,255,255,.6);
+    text-decoration: none;
+    font-size: .9rem;
+    margin-bottom: 3px;
+    transition: all .2s;
+}
+.sidebar-link i {
+    width: 18px;
+    text-align: center;
+    font-size: .95rem;
+}
+.sidebar-link:hover {
+    background: rgba(255,255,255,.1);
+    color: #fff;
+}
+.sidebar-link.active {
+    background: rgba(255,193,7,.18);
+    color: #ffc107;
+    font-weight: 600;
+}
+
+/* --- Page Content --- */
+#page-content { min-height: 100vh; }
+
+/* --- Cards --- */
+.card { border-radius: 12px !important; }
+.card-header { border-radius: 12px 12px 0 0 !important; }
+
+/* --- Table --- */
+.table th { font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; }
+.table td { vertical-align: middle; }
+
+/* --- Stats cards --- */
+.stat-card { border-left: 4px solid; }
+
+/* --- Badges --- */
+.badge { font-weight: 500; }
+
+/* --- Form --- */
+.form-control, .form-select {
+    border-radius: 8px;
+    border: 1.5px solid #dee2e6;
+    transition: border-color .2s, box-shadow .2s;
+}
+.form-control:focus, .form-select:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 3px rgba(13,110,253,.12);
+}
+.input-group-text { background: #f8f9fa; border: 1.5px solid #dee2e6; }
+
+/* --- Responsive sidebar collapse on small screens --- */
+@media (max-width: 768px) {
+    #sidebar { display: none; }
+    #wrapper { flex-direction: column; }
+}
